@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>හෙළ විදු App</title>
+    <style>
+        /* මූලික වර්ණ (Light Mode) */
+        :root {
+            --bg-color: #E3F2FD; /* ලා නිල් පසුබිම */
+            --text-color: #0D47A1;
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Dark Mode වර්ණ */
+        .dark-mode {
+            --bg-color: #0d1b2a; /* තද නිල්/කළු පසුබිම */
+            --text-color: #E3F2FD;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Arial', sans-serif;
+            transition: 0.4s; /* Mode මාරු වෙද්දී ලස්සනට මාරු වෙන්න */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        /* Glassmorphism Button Style එක */
+        .glass-btn {
+            background: var(--glass-bg);
+            color: var(--text-color);
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 15px 30px;
+            margin: 10px;
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            backdrop-filter: blur(10px); /* වීදුරු ගතිය දෙන ප්‍රධාන කේතය */
+            -webkit-backdrop-filter: blur(10px);
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .glass-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Theme Toggle Button */
+        .toggle-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background: #0D47A1;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <button class="toggle-btn" onclick="toggleTheme()">🌙 / ☀️</button>
+
+    <h1>හෙළ විදු</h1>
+    
+    <p>ඔබගේ ශ්‍රේණිය තෝරන්න:</p>
+    <button class="glass-btn">6 - 11 ශ්‍රේණි</button>
+    <button class="glass-btn">12 - 13 (A/L) ශ්‍රේණි</button>
+
+    <script>
+        // Dark Mode සහ Light Mode මාරු කරන Logic එක
+        function toggleTheme() {
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
+
+</body>
+</html>
